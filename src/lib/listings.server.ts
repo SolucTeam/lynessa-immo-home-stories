@@ -42,9 +42,9 @@ const attempts = new Map<string, { n: number; resetAt: number }>();
 export function clientIp(): string {
   try {
     const h = getRequestHeaders();
-    const fwd = h["x-forwarded-for"];
+    const fwd = h.get("x-forwarded-for");
     if (typeof fwd === "string" && fwd.length > 0) return fwd.split(",")[0]!.trim();
-    return h["x-real-ip"] ?? "unknown";
+    return h.get("x-real-ip") ?? "unknown";
   } catch {
     return "unknown";
   }
