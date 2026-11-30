@@ -62,7 +62,7 @@ function Annonces() {
       </p>
 
       <div className="sticky top-[72px] z-30 mt-8 flex flex-col gap-2 border border-border bg-background/90 p-2 backdrop-blur-xl sm:flex-row">
-        <div className="flex border border-border" role="radiogroup" aria-label="Filtrer par type">
+        <div className="flex h-10 border border-border" role="radiogroup" aria-label="Filtrer par type">
           {(["tous", "vente", "location"] as const).map((t) => (
             <button
               key={t}
@@ -72,7 +72,7 @@ function Annonces() {
               onClick={() =>
                 navigate({ to: ".", search: (p) => ({ ...p, type: t }), replace: true })
               }
-              className="flex-1 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest transition-colors aria-checked:bg-primary aria-checked:text-primary-foreground"
+              className="flex flex-1 items-center justify-center px-5 text-xs font-semibold uppercase tracking-widest transition-colors aria-checked:bg-primary aria-checked:text-primary-foreground"
             >
               {t === "tous" ? "Tout" : t === "vente" ? "À vendre" : "À louer"}
             </button>
