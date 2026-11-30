@@ -1,32 +1,37 @@
-# Lynessa Immo Home Stories
+# Lyness Immobilier
 
-un site vitrine pour une agences immobilière pour les annonces , pas besoin de login user , juste une console admin pour ajouter et supprimer les annonces
+Site vitrine pour l'agence immobilière **Lyness Immobilier** (Treichville, Abidjan) :
+annonces de biens à vendre ou à louer, sans comptes utilisateurs — une console
+admin protégée par mot de passe pour gérer les annonces.
 
-modernes 2026 , stylée , userfrinedly , best skills ux ui utilisé
+## Stack
 
-non de l'angence :
+- **Front** : TanStack Start (React 19, SSR), Tailwind CSS v4, shadcn/ui
+- **Back** : Server functions TanStack + Supabase (Postgres + Storage)
+- **Tests** : Vitest
+- **Prod** : Vercel + Supabase
 
-LYNESSA IMMO
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://lynessa-immo-home-stories.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/3303d284-96ad-4a84-9aff-a1abc5bba566).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Développement local
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+npm install --legacy-peer-deps
+npm run dev          # http://localhost:8080
 ```
+
+Variables d'environnement (fichier `.env`) :
+
+- `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` (+ variantes `VITE_`) : accès public en lecture
+- `SUPABASE_SERVICE_ROLE_KEY` : écritures admin (server-side uniquement)
+- `SESSION_SECRET`, `ADMIN_PASSWORD` : session console admin
+- `SITE_URL` : origine canonique en production (optionnel en dev)
+
+## Console admin
+
+`/admin` — mot de passe unique (`ADMIN_PASSWORD`), session cookie chiffrée
+(`SESSION_SECRET`). Création, édition et suppression d'annonces ; photos dans le
+bucket privé `listing-photos` (URLs signées 10 ans).
+
+## Base de données
+
+Le schéma de référence est dans `supabase/schema.sql` (table `listings`, RLS
+lecture publique, bucket `listing-photos`).

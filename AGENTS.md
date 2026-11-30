@@ -1,39 +1,9 @@
-<!-- LOVABLE:BEGIN -->
-
-> [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
->
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
-
-## What Lovable manages
-
-Rules outside this block are the project's own. Change the pieces below in
-Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
-connected, `send_message` asks Lovable to do it; otherwise ask the user to
-use the editor.
-
-- **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
-  Ask Lovable to change the schema.
-- **Generated files.** Do not edit a file whose header says it is automatically
-  generated.
-- **AI gateway.** Keep model calls on Lovable's gateway, and keep
-  `LOVABLE_API_KEY` out of browser code.
-- **Connectors.** Lovable provides native connectors. `list_connectors` shows
-  which are enabled; `add_connector` only returns the dashboard link. When a
-  connector is enabled, calls go through the connector gateway and need
-  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
-  own key and store it in Secrets.
-- **Secrets.** Lovable manages them. Do not put secret values in the repo.
-
-<!-- LOVABLE:END -->
-
 ## Project rules
 
 - Admin access is a single password (ADMIN_PASSWORD secret) checked in server functions with an encrypted cookie session (SESSION_SECRET); why: user wanted no user accounts, only an admin console.
 - Listing writes go through server functions using supabaseAdmin after requireAdmin(); the listings table only allows public SELECT; why: no Supabase auth users exist.
 - Photos live in the private `listing-photos` bucket and are stored as 10-year signed URLs in listings.images; why: the workspace blocks public buckets.
 - Design: ivory/forest-green/terracotta tokens, Fraunces (display) + Manrope (sans); why: chosen visual direction.
+- Contact info (real): Treichville, Abidjan — Avenue 21, Rue 24; +225 07 13 80 85 04 / +225 05 07 14 76 80; sylla.sara@yahoo.fr.
+- Prices are FCFA (XOF), format "45 000 000 FCFA", "/mois" for rentals.
+- Deployment is Vercel with the user's own Supabase project (Lyness Immobilier, ref aqxwjaeiiqmxfvfdjrpv); no Lovable.
