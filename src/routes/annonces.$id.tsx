@@ -159,14 +159,14 @@ function Detail() {
               className="w-full rounded-full bg-accent text-accent-foreground hover:bg-accent/90"
             >
               <a
-                href={`mailto:contact@lynessa-immo.fr?subject=${encodeURIComponent(`Demande de visite : ${data.title}`)}`}
+                href={`mailto:sylla.sara@yahoo.fr?subject=${encodeURIComponent(`Demande de visite : ${data.title}`)}`}
               >
                 <Mail className="h-4 w-4" /> Demander une visite
               </a>
             </Button>
             <Button asChild size="lg" variant="outline" className="w-full rounded-full">
-              <a href="tel:+33123456789">
-                <Phone className="h-4 w-4" /> 01 23 45 67 89
+              <a href="tel:+2250713808504">
+                <Phone className="h-4 w-4" /> 07 13 80 85 04
               </a>
             </Button>
           </div>

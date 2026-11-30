@@ -2,9 +2,9 @@ export function LogoMark({ className = "h-8 w-8" }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
       <rect width="32" height="32" rx="9" className="fill-primary" />
-      {/* Line-art monogram "L": the stem rises like a facade, the foot rests like a base line. */}
+      {/* Stylised house: roof + walls + floor. The left wall and floor draw an "L". */}
       <path
-        d="M12 8v13h9"
+        d="M8 15 16 8l8 7"
         fill="none"
         stroke="currentColor"
         className="stroke-primary-foreground"
@@ -12,8 +12,17 @@ export function LogoMark({ className = "h-8 w-8" }: { className?: string }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      {/* Terracotta keystone balancing the composition */}
-      <circle cx="22.5" cy="9" r="2.25" className="fill-accent" />
+      <path
+        d="M10.5 14v9.5h11V14"
+        fill="none"
+        stroke="currentColor"
+        className="stroke-primary-foreground"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Terracotta door */}
+      <rect x="14.25" y="17.5" width="3.5" height="6" rx="1.25" className="fill-accent" />
     </svg>
   );
 }

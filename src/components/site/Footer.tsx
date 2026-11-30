@@ -50,8 +50,10 @@ export function Footer() {
         <div className="text-sm">
           <p className="font-semibold">Nous joindre</p>
           <ul className="mt-3 space-y-2 text-primary-foreground/70">
-            <li>contact@lynessa-immo.fr</li>
-            <li>01 23 45 67 89</li>
+            <li><a href="tel:+2250713808504" className="hover:text-primary-foreground">07 13 80 85 04</a></li>
+            <li><a href="tel:+2250507147680" className="hover:text-primary-foreground">05 07 14 76 80</a></li>
+            <li><a href="mailto:sylla.sara@yahoo.fr" className="hover:text-primary-foreground">sylla.sara@yahoo.fr</a></li>
+            <li>Avenue 21, Rue 24 — Treichville, Abidjan</li>
             <li>Du lundi au samedi, 9h – 19h</li>
           </ul>
         </div>

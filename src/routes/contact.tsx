@@ -20,9 +20,9 @@ export const Route = createFileRoute("/contact")({
 });
 
 const items = [
-  { icon: Phone, t: "Téléphone", v: "01 23 45 67 89", href: "tel:+33123456789" },
-  { icon: Mail, t: "E-mail", v: "contact@lynessa-immo.fr", href: "mailto:contact@lynessa-immo.fr" },
-  { icon: MapPin, t: "Agence", v: "12 rue de la République, 13001 Marseille" },
+  { icon: Phone, t: "Téléphone", v: "07 13 80 85 04 · 05 07 14 76 80", href: "tel:+2250713808504" },
+  { icon: Mail, t: "E-mail", v: "sylla.sara@yahoo.fr", href: "mailto:sylla.sara@yahoo.fr" },
+  { icon: MapPin, t: "Agence", v: "Avenue 21, Rue 24 — Treichville, Abidjan" },
   { icon: Clock, t: "Horaires", v: "Du lundi au samedi, 9h – 19h" },
 ];
 
