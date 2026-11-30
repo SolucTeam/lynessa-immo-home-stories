@@ -64,6 +64,10 @@ function LoginForm() {
     mutationFn: (p: string) => login({ data: { password: p } }),
     onSuccess: (r) => {
       if (r.ok) qc.invalidateQueries({ queryKey: ["admin-status"] });
+      else if (r.reason === "rate")
+        toast.error(
+          `Trop de tentatives. Réessayez dans ${r.minutes} minute${r.minutes > 1 ? "s" : ""}.`,
+        );
       else toast.error("Mot de passe incorrect");
     },
     onError: () => toast.error("Connexion impossible, réessayez"),

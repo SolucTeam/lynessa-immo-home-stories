@@ -5,10 +5,11 @@ import {
   clientIp,
   getAdminSession,
   isAdmin,
+  isRateLimited,
   publicClient,
+  rateLimitMinutesLeft,
   recordFailedAttempt,
   requireAdmin,
-  assertNotRateLimited,
 } from "./listings.server";
 import { extractStoragePath, safeEqual } from "./listings.utils";
 
@@ -46,17 +47,21 @@ export const adminLogin = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const expected = process.env["ADMIN_PASSWORD"] ?? "";
     const ip = clientIp();
-    assertNotRateLimited(ip);
+    if (isRateLimited(ip)) {
+      const minutes = rateLimitMinutesLeft(ip);
+      await new Promise((r) => setTimeout(r, 600));
+      return { ok: false as const, reason: "rate" as const, minutes };
+    }
     if (!expected || !safeEqual(data.password, expected)) {
       recordFailedAttempt(ip);
       // Constant-ish delay per failure: slows online guessing regardless of instance.
       await new Promise((r) => setTimeout(r, 600));
-      return { ok: false as const };
+      return { ok: false as const, reason: "invalid" as const };
     }
     clearAttempts(ip);
     const s = await getAdminSession();
     await s.update({ admin: true });
-    return { ok: true as const };
+    return { ok: true as const, reason: null };
   });
 
 export const adminLogout = createServerFn({ method: "POST" }).handler(async () => {

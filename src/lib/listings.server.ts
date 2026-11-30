@@ -50,12 +50,15 @@ export function clientIp(): string {
   }
 }
 
-export function assertNotRateLimited(ip: string): void {
+export function isRateLimited(ip: string): boolean {
   const a = attempts.get(ip);
-  if (a && a.n >= MAX_ATTEMPTS && Date.now() < a.resetAt) {
-    const minutes = Math.ceil((a.resetAt - Date.now()) / 60_000);
-    throw new Error(`Trop de tentatives. Réessayez dans ${minutes} minute${minutes > 1 ? "s" : ""}.`);
-  }
+  return !!a && a.n >= MAX_ATTEMPTS && Date.now() < a.resetAt;
+}
+
+export function rateLimitMinutesLeft(ip: string): number {
+  const a = attempts.get(ip);
+  if (!a) return 0;
+  return Math.max(1, Math.ceil((a.resetAt - Date.now()) / 60_000));
 }
 
 export function recordFailedAttempt(ip: string): void {
