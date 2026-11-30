@@ -104,20 +104,20 @@ function Index() {
                       role="radio"
                       aria-checked={type === t}
                       onClick={() => setType(t)}
-                      className="flex-1 px-4 py-3 text-xs font-semibold uppercase tracking-widest transition-colors aria-checked:bg-accent aria-checked:text-accent-foreground"
+                      className="flex-1 px-4 py-3 text-xs font-semibold uppercase tracking-widest text-primary-foreground transition-colors aria-checked:bg-accent aria-checked:text-accent-foreground"
                     >
                       {t === "tous" ? "Tout" : t === "vente" ? "Acheter" : "Louer"}
                     </button>
                   ))}
                 </div>
-                <label className="flex flex-1 items-center gap-2 border border-primary-foreground/20 bg-background/95 px-4">
+                <label className="flex flex-1 items-center gap-2 border border-primary-foreground/20 bg-background px-4 text-foreground">
                   <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
                   <span className="sr-only">Ville ou type de bien</span>
                   <input
                     value={q}
                     onChange={(e) => setQ(e.target.value)}
                     placeholder="Ville, quartier, type de bien…"
-                    className="h-12 w-full min-w-0 bg-transparent text-sm outline-hidden placeholder:text-muted-foreground"
+                    className="h-12 w-full min-w-0 bg-transparent text-sm text-foreground outline-hidden placeholder:text-muted-foreground"
                   />
                 </label>
                 <Button
