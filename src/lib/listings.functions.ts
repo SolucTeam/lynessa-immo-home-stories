@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { getAdminSession, isAdmin, publicClient, requireAdmin } from "./listings.server";
-import { extractStoragePath } from "./listings.utils";
+import { extractStoragePath, safeEqual } from "./listings.utils";
 
 export const getListings = createServerFn({ method: "GET" }).handler(async () => {
   const { data, error } = await publicClient()
