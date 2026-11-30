@@ -27,9 +27,11 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link to="/" className="flex items-center gap-2.5" aria-label="Lyness Immobilier, accueil">
           <LogoMark />
-          <Wordmark />
+          <span className="hidden min-[420px]:block">
+            <Wordmark />
+          </span>
         </Link>
-        <nav className="flex items-center gap-5 text-[11px] font-semibold uppercase tracking-[0.18em] sm:gap-7">
+        <nav className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.18em] min-[420px]:gap-5 sm:gap-7">
           {nav.map((n) => (
             <Link
               key={n.to}
