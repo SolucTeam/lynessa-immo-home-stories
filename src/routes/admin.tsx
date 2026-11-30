@@ -33,10 +33,10 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sh
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Espace agence — Lyness Immobilier" },
-      { name: "description", content: "Console de gestion des annonces Lyness Immobilier." },
+      { title: "Espace agence — Lynes Immobilier" },
+      { name: "description", content: "Console de gestion des annonces Lynes Immobilier." },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "Espace agence — Lyness Immobilier" },
+      { property: "og:title", content: "Espace agence — Lynes Immobilier" },
       { property: "og:description", content: "Console de gestion des annonces." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

@@ -5,13 +5,13 @@ import { canonicalLink } from "@/lib/site";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — Lyness Immobilier" },
+      { title: "Contact — Lynes Immobilier" },
       {
         name: "description",
         content:
-          "Contactez l'agence Lyness Immobilier pour un achat, une vente, une location ou une estimation.",
+          "Contactez l'agence Lynes Immobilier pour un achat, une vente, une location ou une estimation.",
       },
-      { property: "og:title", content: "Contact — Lyness Immobilier" },
+      { property: "og:title", content: "Contact — Lynes Immobilier" },
       { property: "og:description", content: "Parlons de votre projet immobilier." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

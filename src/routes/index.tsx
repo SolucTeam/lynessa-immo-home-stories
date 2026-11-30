@@ -11,16 +11,16 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Lyness Immobilier — Trouvez le bien qui vous ressemble" },
+      { title: "Lynes Immobilier — Trouvez le bien qui vous ressemble" },
       {
         name: "description",
         content:
-          "Découvrez les maisons et appartements à vendre ou à louer de l'agence Lyness Immobilier.",
+          "Découvrez les maisons et appartements à vendre ou à louer de l'agence Lynes Immobilier.",
       },
-      { property: "og:title", content: "Lyness Immobilier — Trouvez le bien qui vous ressemble" },
+      { property: "og:title", content: "Lynes Immobilier — Trouvez le bien qui vous ressemble" },
       {
         property: "og:description",
-        content: "Maisons et appartements à vendre ou à louer, sélectionnés par Lyness Immobilier.",
+        content: "Maisons et appartements à vendre ou à louer, sélectionnés par Lynes Immobilier.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

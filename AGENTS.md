@@ -6,4 +6,4 @@
 - Design: ivory/forest-green/terracotta tokens, Fraunces (display) + Manrope (sans); why: chosen visual direction.
 - Contact info (real): Treichville, Abidjan — Avenue 21, Rue 24; +225 07 13 80 85 04 / +225 05 07 14 76 80; sylla.sara@yahoo.fr.
 - Prices are FCFA (XOF), format "45 000 000 FCFA", "/mois" for rentals.
-- Deployment is Vercel with the user's own Supabase project (Lyness Immobilier, ref aqxwjaeiiqmxfvfdjrpv); no Lovable.
+- Deployment is Vercel with the user's own Supabase project (Lynes Immobilier, ref aqxwjaeiiqmxfvfdjrpv); no Lovable.

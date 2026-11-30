@@ -18,12 +18,12 @@ export const Route = createFileRoute("/annonces/")({
   },
   head: () => ({
     meta: [
-      { title: "Annonces immobilières — Lyness Immobilier" },
+      { title: "Annonces immobilières — Lynes Immobilier" },
       {
         name: "description",
-        content: "Toutes les maisons et appartements à vendre ou à louer chez Lyness Immobilier.",
+        content: "Toutes les maisons et appartements à vendre ou à louer chez Lynes Immobilier.",
       },
-      { property: "og:title", content: "Annonces immobilières — Lyness Immobilier" },
+      { property: "og:title", content: "Annonces immobilières — Lynes Immobilier" },
       { property: "og:description", content: "Toutes nos annonces à vendre et à louer." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

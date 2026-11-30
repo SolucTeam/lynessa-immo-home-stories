@@ -17,10 +17,10 @@ export const Route = createFileRoute("/annonces/$id")({
   head: ({ loaderData }) => {
     if (!loaderData)
       return {
-        meta: [{ title: "Annonce — Lyness Immobilier" }, { name: "robots", content: "noindex" }],
+        meta: [{ title: "Annonce — Lynes Immobilier" }, { name: "robots", content: "noindex" }],
       };
-    const t = `${loaderData.title} à ${loaderData.city} — Lyness Immobilier`;
-    const d = `Découvrez ${loaderData.title} à ${loaderData.city} avec Lyness Immobilier.`;
+    const t = `${loaderData.title} à ${loaderData.city} — Lynes Immobilier`;
+    const d = `Découvrez ${loaderData.title} à ${loaderData.city} avec Lynes Immobilier.`;
     const meta = [
       { title: t },
       { name: "description", content: d },

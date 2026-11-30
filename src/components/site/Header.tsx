@@ -25,7 +25,7 @@ export function Header() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-        <Link to="/" className="flex items-center gap-2.5" aria-label="Lyness Immobilier, accueil">
+        <Link to="/" className="flex items-center gap-2.5" aria-label="Lynes Immobilier, accueil">
           <LogoMark />
           <span className="hidden min-[420px]:block">
             <Wordmark />

@@ -1,4 +1,4 @@
-# Lyness Immobilier — Design System (MASTER)
+# Lynes Immobilier — Design System (MASTER)
 
 > Source de vérité visuelle. **v3 — direction « Éditorial magazine »** (2026-11-30) :
 > refonte assumée pour casser le look IA générique. Fins d'inspiration : magazines

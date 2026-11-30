@@ -22,7 +22,7 @@ export function Footer() {
       {/* — Colonnes — */}
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:grid-cols-2 sm:px-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
         <div>
-          <Link to="/" className="flex items-center gap-2.5" aria-label="Lyness Immobilier, accueil">
+          <Link to="/" className="flex items-center gap-2.5" aria-label="Lynes Immobilier, accueil">
             <LogoMark />
             <Wordmark />
           </Link>
@@ -100,7 +100,7 @@ export function Footer() {
       {/* — Barre légale — */}
       <div className="border-t border-primary-foreground/15">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-5 py-5 text-xs text-primary-foreground/60 sm:px-8">
-          <span>© {new Date().getFullYear()} Lyness Immobilier — Tous droits réservés</span>
+          <span>© {new Date().getFullYear()} Lynes Immobilier — Tous droits réservés</span>
           <span className="hidden sm:inline">Treichville, Abidjan</span>
           <Link to="/admin" className="hover:text-primary-foreground">
             Espace agence

@@ -30,7 +30,7 @@ export function LogoMark({ className = "h-8 w-8" }: { className?: string }) {
 export function Wordmark() {
   return (
     <span className="flex items-baseline gap-2">
-      <span className="font-display text-xl font-semibold tracking-tight">Lyness</span>
+      <span className="font-display text-xl font-semibold tracking-tight">Lynes</span>
       <span className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
         Immobilier
       </span>

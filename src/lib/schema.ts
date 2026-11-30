@@ -9,7 +9,7 @@ export function realEstateAgentSchema(requestOrigin?: string) {
   return {
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
-    name: "Lyness Immobilier",
+    name: "Lynes Immobilier",
     description:
       "Agence immobilière à Abidjan : maisons et appartements à vendre ou à louer, estimation gratuite.",
     url: absoluteUrl("/", requestOrigin) || undefined,

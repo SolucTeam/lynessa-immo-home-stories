@@ -80,14 +80,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lyness Immobilier — Agence immobilière" },
+      { title: "Lynes Immobilier — Agence immobilière" },
       {
         name: "description",
         content:
-          "Lyness Immobilier : maisons et appartements à vendre ou à louer, sélectionnés par notre agence.",
+          "Lynes Immobilier : maisons et appartements à vendre ou à louer, sélectionnés par notre agence.",
       },
-      { name: "author", content: "Lyness Immobilier" },
-      { property: "og:title", content: "Lyness Immobilier — Agence immobilière" },
+      { name: "author", content: "Lynes Immobilier" },
+      { property: "og:title", content: "Lynes Immobilier — Agence immobilière" },
       {
         property: "og:description",
         content: "Maisons et appartements à vendre ou à louer, sélectionnés par notre agence.",

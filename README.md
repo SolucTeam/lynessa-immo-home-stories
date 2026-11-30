@@ -1,6 +1,6 @@
-# Lyness Immobilier
+# Lynes Immobilier
 
-Site vitrine pour l'agence immobilière **Lyness Immobilier** (Treichville, Abidjan) :
+Site vitrine pour l'agence immobilière **Lynes Immobilier** (Treichville, Abidjan) :
 annonces de biens à vendre ou à louer, sans comptes utilisateurs — une console
 admin protégée par mot de passe pour gérer les annonces.
 
