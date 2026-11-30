@@ -4,9 +4,13 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — LYNESSA IMMO" },
-      { name: "description", content: "Contactez l'agence LYNESSA IMMO pour un achat, une vente, une location ou une estimation." },
-      { property: "og:title", content: "Contact — LYNESSA IMMO" },
+      { title: "Contact — Lyness Immobilier" },
+      {
+        name: "description",
+        content:
+          "Contactez l'agence Lyness Immobilier pour un achat, une vente, une location ou une estimation.",
+      },
+      { property: "og:title", content: "Contact — Lyness Immobilier" },
       { property: "og:description", content: "Parlons de votre projet immobilier." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -26,15 +30,20 @@ function Contact() {
   return (
     <div className="mx-auto max-w-5xl px-5 pt-10 sm:px-8">
       <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent">Contact</p>
-      <h1 className="mt-2 font-display text-5xl font-medium tracking-tight sm:text-6xl">Parlons de votre projet</h1>
+      <h1 className="mt-2 font-display text-5xl font-medium tracking-tight sm:text-6xl">
+        Parlons de votre projet
+      </h1>
       <p className="mt-4 max-w-2xl text-muted-foreground">
-        Achat, vente, location ou estimation : notre équipe vous répond rapidement et vous accompagne à chaque étape.
+        Achat, vente, location ou estimation : notre équipe vous répond rapidement et vous
+        accompagne à chaque étape.
       </p>
       <div className="mt-12 grid gap-4 sm:grid-cols-2">
         {items.map(({ icon: Icon, t, v, href }) => {
           const body = (
             <>
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground"><Icon className="h-5 w-5" /></span>
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
+                <Icon className="h-5 w-5" />
+              </span>
               <span className="min-w-0">
                 <span className="block text-sm text-muted-foreground">{t}</span>
                 <span className="block break-words font-medium">{v}</span>
@@ -42,9 +51,20 @@ function Contact() {
             </>
           );
           return href ? (
-            <a key={t} href={href} className="flex items-center gap-4 rounded-3xl border border-border bg-card p-6 transition hover:shadow-soft">{body}</a>
+            <a
+              key={t}
+              href={href}
+              className="flex items-center gap-4 rounded-3xl border border-border bg-card p-6 transition hover:shadow-soft"
+            >
+              {body}
+            </a>
           ) : (
-            <div key={t} className="flex items-center gap-4 rounded-3xl border border-border bg-card p-6">{body}</div>
+            <div
+              key={t}
+              className="flex items-center gap-4 rounded-3xl border border-border bg-card p-6"
+            >
+              {body}
+            </div>
           );
         })}
       </div>

@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { useSession } from "@tanstack/react-start/server";
 import type { Database } from "@/integrations/supabase/types";
+import { safeEqual } from "./listings.utils";
 
 export function publicClient() {
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
@@ -9,7 +10,8 @@ export function publicClient() {
     global: {
       fetch: (input, init) => {
         const h = new Headers(init?.headers);
-        if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization");
+        if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`)
+          h.delete("Authorization");
         h.set("apikey", key);
         return fetch(input, { ...init, headers: h });
       },
@@ -27,6 +29,9 @@ function sessionConfig() {
 }
 
 export async function getAdminSession() {
+  // TanStack Start's useSession is a server-side session helper, not a React hook:
+  // the rules-of-hooks warning is a false positive here.
+  // eslint-disable-next-line react-hooks/rules-of-hooks
   return useSession<{ admin?: boolean }>(sessionConfig());
 }
 
@@ -37,11 +42,4 @@ export async function isAdmin() {
 
 export async function requireAdmin() {
   if (!(await isAdmin())) throw new Error("Non autorisé");
-}
-
-export function safeEqual(a: string, b: string) {
-  if (a.length !== b.length) return false;
-  let r = 0;
-  for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return r === 0;
 }

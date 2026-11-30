@@ -8,7 +8,7 @@ export function Footer() {
         <div>
           <div className="flex items-center gap-2.5">
             <LogoMark className="h-8 w-8 rounded-lg ring-1 ring-primary-foreground/20" />
-            <span className="font-display text-lg font-semibold">LYNESSA IMMO</span>
+            <span className="font-display text-lg font-semibold">Lyness Immobilier</span>
           </div>
           <p className="mt-4 max-w-xs text-sm text-primary-foreground/70">
             Votre agence immobilière de confiance pour acheter, vendre ou louer en toute sérénité.
@@ -17,10 +17,34 @@ export function Footer() {
         <div className="text-sm">
           <p className="font-semibold">Navigation</p>
           <ul className="mt-3 space-y-2 text-primary-foreground/70">
-            <li><Link to="/annonces" className="hover:text-primary-foreground">Toutes les annonces</Link></li>
-            <li><Link to="/annonces" search={{ type: "vente" }} className="hover:text-primary-foreground">Acheter</Link></li>
-            <li><Link to="/annonces" search={{ type: "location" }} className="hover:text-primary-foreground">Louer</Link></li>
-            <li><Link to="/contact" className="hover:text-primary-foreground">Contact</Link></li>
+            <li>
+              <Link to="/annonces" className="hover:text-primary-foreground">
+                Toutes les annonces
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/annonces"
+                search={{ type: "vente" }}
+                className="hover:text-primary-foreground"
+              >
+                Acheter
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/annonces"
+                search={{ type: "location" }}
+                className="hover:text-primary-foreground"
+              >
+                Louer
+              </Link>
+            </li>
+            <li>
+              <Link to="/contact" className="hover:text-primary-foreground">
+                Contact
+              </Link>
+            </li>
           </ul>
         </div>
         <div className="text-sm">
@@ -34,8 +58,10 @@ export function Footer() {
       </div>
       <div className="border-t border-primary-foreground/10">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-5 py-5 text-xs text-primary-foreground/60 sm:px-8">
-          <span>© {new Date().getFullYear()} LYNESSA IMMO. Tous droits réservés.</span>
-          <Link to="/admin" className="hover:text-primary-foreground">Espace agence</Link>
+          <span>© {new Date().getFullYear()} Lyness Immobilier. Tous droits réservés.</span>
+          <Link to="/admin" className="hover:text-primary-foreground">
+            Espace agence
+          </Link>
         </div>
       </div>
     </footer>

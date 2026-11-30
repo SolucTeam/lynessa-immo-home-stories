@@ -1,10 +1,10 @@
 # Lynessa Immo Home Stories
 
-un site vitrine pour une agences immobilière pour les annonces , pas besoin de login user , juste une console admin pour ajouter et supprimer les annonces 
+un site vitrine pour une agences immobilière pour les annonces , pas besoin de login user , juste une console admin pour ajouter et supprimer les annonces
 
-modernes 2026 , stylée , userfrinedly ,  best skills ux ui utilisé 
+modernes 2026 , stylée , userfrinedly , best skills ux ui utilisé
 
-non de l'angence : 
+non de l'angence :
 
 LYNESSA IMMO
 

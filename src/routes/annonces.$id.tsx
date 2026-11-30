@@ -14,9 +14,12 @@ export const Route = createFileRoute("/annonces/$id")({
     return { title: row.title, city: row.city, image: row.images[0] ?? null };
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return { meta: [{ title: "Annonce — LYNESSA IMMO" }, { name: "robots", content: "noindex" }] };
-    const t = `${loaderData.title} à ${loaderData.city} — LYNESSA IMMO`;
-    const d = `Découvrez ${loaderData.title} à ${loaderData.city} avec LYNESSA IMMO.`;
+    if (!loaderData)
+      return {
+        meta: [{ title: "Annonce — Lyness Immobilier" }, { name: "robots", content: "noindex" }],
+      };
+    const t = `${loaderData.title} à ${loaderData.city} — Lyness Immobilier`;
+    const d = `Découvrez ${loaderData.title} à ${loaderData.city} avec Lyness Immobilier.`;
     const meta = [
       { title: t },
       { name: "description", content: d },
@@ -26,7 +29,10 @@ export const Route = createFileRoute("/annonces/$id")({
       { name: "twitter:card", content: "summary_large_image" },
     ];
     if (loaderData.image?.startsWith("https://")) {
-      meta.push({ property: "og:image", content: loaderData.image }, { name: "twitter:image", content: loaderData.image });
+      meta.push(
+        { property: "og:image", content: loaderData.image },
+        { name: "twitter:image", content: loaderData.image },
+      );
     }
     return { meta };
   },
@@ -35,13 +41,17 @@ export const Route = createFileRoute("/annonces/$id")({
     <div className="mx-auto max-w-xl px-5 py-24 text-center">
       <h1 className="font-display text-4xl">Annonce introuvable</h1>
       <p className="mt-3 text-muted-foreground">Ce bien n'est plus disponible.</p>
-      <Button asChild className="mt-6 rounded-full"><Link to="/annonces">Voir les annonces</Link></Button>
+      <Button asChild className="mt-6 rounded-full">
+        <Link to="/annonces">Voir les annonces</Link>
+      </Button>
     </div>
   ),
   errorComponent: ({ error }: ErrorComponentProps) => (
     <div className="mx-auto max-w-xl px-5 py-24 text-center">
       <h1 className="font-display text-3xl">Impossible d'afficher l'annonce</h1>
-      <p className="mt-3 text-muted-foreground">{error instanceof Error ? error.message : "Réessayez plus tard."}</p>
+      <p className="mt-3 text-muted-foreground">
+        {error instanceof Error ? error.message : "Réessayez plus tard."}
+      </p>
     </div>
   ),
 });
@@ -56,16 +66,26 @@ function Detail() {
 
   return (
     <div className="mx-auto max-w-7xl px-5 pt-6 sm:px-8">
-      <Link to="/annonces" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+      <Link
+        to="/annonces"
+        className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+      >
         <ArrowLeft className="h-4 w-4" /> Retour aux annonces
       </Link>
 
       <div className="mt-6 grid gap-3 lg:grid-cols-[minmax(0,1fr)_120px]">
         <div className="aspect-[16/10] overflow-hidden rounded-[2rem] bg-muted">
           {main ? (
-            <img src={main} alt={data.title} fetchPriority="high" className="h-full w-full object-cover" />
+            <img
+              src={main}
+              alt={data.title}
+              fetchPriority="high"
+              className="h-full w-full object-cover"
+            />
           ) : (
-            <div className="flex h-full items-center justify-center text-muted-foreground">Photo à venir</div>
+            <div className="flex h-full items-center justify-center text-muted-foreground">
+              Photo à venir
+            </div>
           )}
         </div>
         {images.length > 1 && (
@@ -95,10 +115,17 @@ function Detail() {
             <span className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold">
               {data.transaction === "location" ? "À louer" : "À vendre"}
             </span>
-            <span className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold">{data.property_type}</span>
+            <span className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold">
+              {data.property_type}
+            </span>
           </div>
-          <h1 className="mt-4 font-display text-4xl font-medium tracking-tight sm:text-5xl">{data.title}</h1>
-          <p className="mt-3 flex items-center gap-2 text-muted-foreground"><MapPin className="h-4 w-4" />{data.city}</p>
+          <h1 className="mt-4 font-display text-4xl font-medium tracking-tight sm:text-5xl">
+            {data.title}
+          </h1>
+          <p className="mt-3 flex items-center gap-2 text-muted-foreground">
+            <MapPin className="h-4 w-4" />
+            {data.city}
+          </p>
 
           <div className="mt-8 grid grid-cols-3 gap-3">
             {[
@@ -115,20 +142,32 @@ function Detail() {
           </div>
 
           <h2 className="mt-10 font-display text-2xl font-medium">Description</h2>
-          <p className="mt-3 whitespace-pre-line leading-relaxed text-muted-foreground">{data.description || "Description à venir."}</p>
+          <p className="mt-3 whitespace-pre-line leading-relaxed text-muted-foreground">
+            {data.description || "Description à venir."}
+          </p>
         </div>
 
         <aside className="h-fit rounded-[2rem] bg-card p-7 shadow-soft lg:sticky lg:top-24">
           <p className="text-sm text-muted-foreground">Prix</p>
-          <p className="font-display text-4xl font-semibold">{formatPrice(data.price, data.transaction)}</p>
+          <p className="font-display text-4xl font-semibold">
+            {formatPrice(data.price, data.transaction)}
+          </p>
           <div className="mt-6 space-y-3">
-            <Button asChild size="lg" className="w-full rounded-full bg-accent text-accent-foreground hover:bg-accent/90">
-              <a href={`mailto:contact@lynessa-immo.fr?subject=${encodeURIComponent(`Demande de visite : ${data.title}`)}`}>
+            <Button
+              asChild
+              size="lg"
+              className="w-full rounded-full bg-accent text-accent-foreground hover:bg-accent/90"
+            >
+              <a
+                href={`mailto:contact@lynessa-immo.fr?subject=${encodeURIComponent(`Demande de visite : ${data.title}`)}`}
+              >
                 <Mail className="h-4 w-4" /> Demander une visite
               </a>
             </Button>
             <Button asChild size="lg" variant="outline" className="w-full rounded-full">
-              <a href="tel:+33123456789"><Phone className="h-4 w-4" /> 01 23 45 67 89</a>
+              <a href="tel:+33123456789">
+                <Phone className="h-4 w-4" /> 01 23 45 67 89
+              </a>
             </Button>
           </div>
           <p className="mt-5 text-center text-xs text-muted-foreground">Réponse sous 24h ouvrées</p>

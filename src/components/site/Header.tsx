@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { LogoMark } from "./Logo";
+import { LogoMark, Wordmark } from "./Logo";
 import { cn } from "@/lib/utils";
 
 const nav = [
@@ -25,11 +25,9 @@ export function Header() {
       )}
     >
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-        <Link to="/" className="flex items-center gap-2.5" aria-label="LYNESSA IMMO, accueil">
+        <Link to="/" className="flex items-center gap-2.5" aria-label="Lyness Immobilier, accueil">
           <LogoMark />
-          <span className="font-display text-lg font-semibold tracking-tight">
-            LYNESSA <span className="text-accent">IMMO</span>
-          </span>
+          <Wordmark />
         </Link>
         <nav className="flex items-center gap-1 text-sm font-medium">
           {nav.map((n) => (
