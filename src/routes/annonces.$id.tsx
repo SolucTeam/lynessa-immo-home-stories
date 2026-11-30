@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { ArrowLeft, BedDouble, DoorOpen, Mail, MapPin, Phone, Ruler } from "lucide-react";
+import { ArrowLeft, Mail, MapPin, Phone } from "lucide-react";
 import { formatPrice, listingQuery } from "@/lib/listings.queries";
 import { jsonLd, listingSchema } from "@/lib/schema";
 import { Button } from "@/components/ui/button";
@@ -48,7 +48,7 @@ export const Route = createFileRoute("/annonces/$id")({
     <div className="mx-auto max-w-xl px-5 py-24 text-center">
       <h1 className="font-display text-4xl">Annonce introuvable</h1>
       <p className="mt-3 text-muted-foreground">Ce bien n'est plus disponible.</p>
-      <Button asChild className="mt-6 rounded-full">
+      <Button asChild className="mt-6">
         <Link to="/annonces">Voir les annonces</Link>
       </Button>
     </div>
@@ -81,8 +81,8 @@ function Detail() {
         <ArrowLeft className="h-4 w-4" /> Retour aux annonces
       </Link>
 
-      <div className="mt-6 grid gap-3 lg:grid-cols-[minmax(0,1fr)_120px]">
-        <div className="aspect-[16/10] overflow-hidden rounded-[2rem] bg-muted">
+      <div className="mt-6 grid gap-2 lg:grid-cols-[minmax(0,1fr)_160px]">
+        <div className="aspect-[16/10] overflow-hidden bg-muted">
           {main ? (
             <img
               src={main}
@@ -97,7 +97,7 @@ function Detail() {
           )}
         </div>
         {images.length > 1 && (
-          <div className="flex gap-3 overflow-x-auto lg:flex-col">
+          <div className="flex gap-2 overflow-x-auto lg:flex-col">
             {images.map((src, i) => (
               <button
                 key={src}
@@ -106,8 +106,10 @@ function Detail() {
                 aria-label={`Photo ${i + 1}`}
                 aria-current={i === active}
                 className={cn(
-                  "aspect-square w-24 shrink-0 overflow-hidden rounded-2xl ring-2 ring-transparent transition lg:w-full",
-                  i === active ? "ring-accent" : "opacity-70 hover:opacity-100",
+                  "aspect-square w-20 shrink-0 overflow-hidden outline-offset-2 outline-accent transition lg:w-full",
+                  i === active
+                    ? "outline outline-2 outline-accent"
+                    : "opacity-60 hover:opacity-100",
                 )}
               >
                 <img src={src} alt="" loading="lazy" className="h-full w-full object-cover" />
@@ -117,54 +119,57 @@ function Detail() {
         )}
       </div>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
+      <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_380px]">
         <div>
           <div className="flex flex-wrap gap-2">
-            <span className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold">
+            <span className="bg-secondary px-3 py-1 text-[11px] font-semibold uppercase tracking-widest">
               {data.transaction === "location" ? "À louer" : "À vendre"}
             </span>
-            <span className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold">
+            <span className="bg-secondary px-3 py-1 text-[11px] font-semibold uppercase tracking-widest">
               {data.property_type}
             </span>
           </div>
-          <h1 className="mt-4 font-display text-4xl font-medium tracking-tight sm:text-5xl">
+          <h1 className="mt-5 font-display text-4xl font-light tracking-tight sm:text-6xl">
             {data.title}
           </h1>
-          <p className="mt-3 flex items-center gap-2 text-muted-foreground">
+          <p className="mt-4 flex items-center gap-2 text-sm uppercase tracking-[0.18em] text-muted-foreground">
             <MapPin className="h-4 w-4" />
             {data.city}
           </p>
 
-          <div className="mt-8 grid grid-cols-3 gap-3">
+          <dl className="mt-10 grid grid-cols-3 divide-x divide-border border-y border-border">
             {[
-              { icon: Ruler, v: `${data.surface} m²`, l: "Surface" },
-              { icon: DoorOpen, v: data.rooms, l: "Pièces" },
-              { icon: BedDouble, v: data.bedrooms, l: "Chambres" },
-            ].map(({ icon: Icon, v, l }) => (
-              <div key={l} className="rounded-2xl border border-border bg-card p-5">
-                <Icon className="h-5 w-5 text-accent" />
-                <p className="mt-3 font-display text-2xl font-semibold">{v}</p>
-                <p className="text-xs text-muted-foreground">{l}</p>
+              { v: `${data.surface} m²`, l: "Surface" },
+              { v: String(data.rooms), l: "Pièces" },
+              { v: String(data.bedrooms), l: "Chambres" },
+            ].map(({ v, l }) => (
+              <div key={l} className="px-4 py-6 text-center sm:py-8">
+                <dd className="font-display text-2xl font-light tabular-nums sm:text-4xl">{v}</dd>
+                <dt className="mt-1 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+                  {l}
+                </dt>
               </div>
             ))}
-          </div>
+          </dl>
 
-          <h2 className="mt-10 font-display text-2xl font-medium">Description</h2>
-          <p className="mt-3 whitespace-pre-line leading-relaxed text-muted-foreground">
+          <h2 className="mt-12 font-display text-3xl font-light">Description</h2>
+          <p className="mt-4 whitespace-pre-line leading-relaxed text-muted-foreground">
             {data.description || "Description à venir."}
           </p>
         </div>
 
-        <aside className="h-fit rounded-[2rem] bg-card p-7 shadow-soft lg:sticky lg:top-24">
-          <p className="text-sm text-muted-foreground">Prix</p>
-          <p className="font-display text-4xl font-semibold">
+        <aside className="h-fit border border-border bg-card p-7 lg:sticky lg:top-24">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-muted-foreground">
+            Prix
+          </p>
+          <p className="mt-2 font-display text-3xl font-medium tabular-nums sm:text-4xl">
             {formatPrice(data.price, data.transaction)}
           </p>
-          <div className="mt-6 space-y-3">
+          <div className="mt-8 space-y-2">
             <Button
               asChild
               size="lg"
-              className="w-full rounded-full bg-accent text-accent-foreground hover:bg-accent/90"
+              className="w-full bg-accent text-xs font-semibold uppercase tracking-widest text-accent-foreground hover:bg-accent/90"
             >
               <a
                 href={`mailto:sylla.sara@yahoo.fr?subject=${encodeURIComponent(`Demande de visite : ${data.title}`)}`}
@@ -172,7 +177,12 @@ function Detail() {
                 <Mail className="h-4 w-4" /> Demander une visite
               </a>
             </Button>
-            <Button asChild size="lg" variant="outline" className="w-full rounded-full">
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="w-full text-xs font-semibold uppercase tracking-widest"
+            >
               <a href="tel:+2250713808504">
                 <Phone className="h-4 w-4" /> 07 13 80 85 04
               </a>

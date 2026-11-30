@@ -21,15 +21,7 @@ export const Route = createFileRoute("/contact")({
   component: Contact,
 });
 
-type ContactItem = {
-  icon: typeof Phone;
-  t: string;
-  v?: string;
-  href?: string;
-  links?: Array<{ v: string; href: string }>;
-};
-
-const items: ContactItem[] = [
+const items = [
   {
     icon: Phone,
     t: "Téléphones",
@@ -45,59 +37,46 @@ const items: ContactItem[] = [
 
 function Contact() {
   return (
-    <div className="mx-auto max-w-5xl px-5 pt-10 sm:px-8">
-      <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent">Contact</p>
-      <h1 className="mt-2 font-display text-5xl font-medium tracking-tight sm:text-6xl">
-        Parlons de votre projet
+    <div className="mx-auto max-w-5xl px-5 pt-12 sm:px-8 sm:pt-16">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-accent">Contact</p>
+      <h1 className="mt-3 font-display text-5xl font-light tracking-tight sm:text-7xl">
+        Parlons de <em className="italic text-accent">votre projet</em>
       </h1>
-      <p className="mt-4 max-w-2xl text-muted-foreground">
+      <p className="mt-6 max-w-2xl leading-relaxed text-muted-foreground">
         Achat, vente, location ou estimation : notre équipe vous répond rapidement et vous
         accompagne à chaque étape.
       </p>
-      <div className="mt-12 grid gap-4 sm:grid-cols-2">
-        {items.map(({ icon: Icon, t, v, href, links }) => {
-          const body = (
-            <>
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
-                <Icon className="h-5 w-5" />
+      <ul className="mt-14 border-t border-border">
+        {items.map(({ icon: Icon, t, v, href, links }) => (
+          <li
+            key={t}
+            className="grid gap-3 border-b border-border py-7 sm:grid-cols-[220px_minmax(0,1fr)] sm:items-center"
+          >
+            <span className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+              <Icon className="h-4 w-4 text-accent" /> {t}
+            </span>
+            {links ? (
+              <span className="flex flex-wrap gap-x-6 gap-y-1">
+                {links.map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    className="font-medium underline-offset-4 hover:underline"
+                  >
+                    {l.v}
+                  </a>
+                ))}
               </span>
-              <span className="min-w-0">
-                <span className="block text-sm text-muted-foreground">{t}</span>
-                {links ? (
-                  links.map((l, i) => (
-                    <a
-                      key={l.href}
-                      href={l.href}
-                      className="block font-medium underline-offset-4 hover:underline"
-                    >
-                      {i > 0 && <span className="sr-only">Second numéro : </span>}
-                      {l.v}
-                    </a>
-                  ))
-                ) : (
-                  <span className="block break-words font-medium">{v}</span>
-                )}
-              </span>
-            </>
-          );
-          return href ? (
-            <a
-              key={t}
-              href={href}
-              className="flex items-center gap-4 rounded-3xl border border-border bg-card p-6 transition hover:shadow-soft"
-            >
-              {body}
-            </a>
-          ) : (
-            <div
-              key={t}
-              className="flex items-center gap-4 rounded-3xl border border-border bg-card p-6"
-            >
-              {body}
-            </div>
-          );
-        })}
-      </div>
+            ) : href ? (
+              <a href={href} className="break-words font-medium underline-offset-4 hover:underline">
+                {v}
+              </a>
+            ) : (
+              <span className="break-words font-medium">{v}</span>
+            )}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

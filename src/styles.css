@@ -75,7 +75,7 @@
 }
 
 :root {
-  --radius: 1rem;
+  --radius: 0rem;
   --background: oklch(0.975 0.008 85);
   --foreground: oklch(0.2 0.02 160);
   --card: oklch(0.995 0.004 85);

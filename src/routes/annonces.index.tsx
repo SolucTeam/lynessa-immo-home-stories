@@ -46,8 +46,13 @@ function Annonces() {
 
   return (
     <div className="mx-auto max-w-7xl px-5 pt-10 sm:px-8">
-      <h1 className="font-display text-5xl font-medium tracking-tight sm:text-6xl">Nos annonces</h1>
-      <p className="mt-3 text-muted-foreground">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-accent">
+        Le catalogue
+      </p>
+      <h1 className="mt-3 font-display text-5xl font-light tracking-tight sm:text-7xl">
+        Nos annonces
+      </h1>
+      <p className="mt-4 border-b border-border pb-6 text-sm tabular-nums text-muted-foreground">
         {list.length} bien{list.length > 1 ? "s" : ""}{" "}
         {type === "vente"
           ? "à vendre"
@@ -56,12 +61,8 @@ function Annonces() {
             : "disponible" + (list.length > 1 ? "s" : "")}
       </p>
 
-      <div className="sticky top-[72px] z-30 mt-8 grid gap-3 rounded-3xl border border-border bg-background/85 p-2 backdrop-blur-xl sm:grid-cols-[auto_minmax(0,1fr)] sm:rounded-full">
-        <div
-          className="flex rounded-full bg-secondary p-1"
-          role="radiogroup"
-          aria-label="Filtrer par type"
-        >
+      <div className="sticky top-[72px] z-30 mt-8 flex flex-col gap-2 border border-border bg-background/90 p-2 backdrop-blur-xl sm:flex-row">
+        <div className="flex border border-border" role="radiogroup" aria-label="Filtrer par type">
           {(["tous", "vente", "location"] as const).map((t) => (
             <button
               key={t}
@@ -71,13 +72,13 @@ function Annonces() {
               onClick={() =>
                 navigate({ to: ".", search: (p) => ({ ...p, type: t }), replace: true })
               }
-              className="flex-1 rounded-full px-5 py-2 text-sm font-medium transition-colors aria-checked:bg-background aria-checked:shadow-sm"
+              className="flex-1 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest transition-colors aria-checked:bg-primary aria-checked:text-primary-foreground"
             >
               {t === "tous" ? "Tout" : t === "vente" ? "À vendre" : "À louer"}
             </button>
           ))}
         </div>
-        <label className="flex items-center gap-2 px-4">
+        <label className="flex flex-1 items-center gap-2 border border-border px-4">
           <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
           <span className="sr-only">Rechercher</span>
           <input
@@ -113,7 +114,7 @@ function Annonces() {
                   replace: true,
                 })
               }
-              className="rounded-full p-1 text-muted-foreground hover:bg-secondary"
+              className="p-1 text-muted-foreground hover:bg-secondary"
             >
               <X className="h-4 w-4" />
             </button>
@@ -122,14 +123,14 @@ function Annonces() {
       </div>
 
       {list.length === 0 ? (
-        <div className="mt-12 rounded-3xl border border-dashed border-border p-14 text-center">
+        <div className="mt-12 border border-dashed border-border p-14 text-center">
           <p className="font-display text-2xl">Aucun bien ne correspond</p>
           <p className="mt-2 text-sm text-muted-foreground">
             Essayez une autre ville ou élargissez vos critères.
           </p>
         </div>
       ) : (
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {list.map((l, i) => (
             <ListingCard key={l.id} listing={l} priority={i < 3} />
           ))}

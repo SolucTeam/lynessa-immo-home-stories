@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { ArrowRight, Handshake, KeyRound, Search, ShieldCheck } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import { listingsQuery } from "@/lib/listings.queries";
 import { canonicalLink } from "@/lib/site";
 import { realEstateAgentSchema } from "@/lib/schema";
@@ -53,117 +53,131 @@ function Index() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(realEstateAgentSchema()) }}
       />
-      <section className="px-3 sm:px-5">
-        <div className="relative mx-auto -mt-2 max-w-[1400px] overflow-hidden rounded-[2rem]">
-          <img
-            src={HERO}
-            srcSet={HERO_SRCSET}
-            sizes="100vw"
-            alt="Maison contemporaine au coucher du soleil"
-            fetchPriority="high"
-            decoding="async"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-          <div className="absolute inset-0 bg-hero-fade" />
-          <div className="relative flex min-h-[640px] flex-col justify-end px-6 pb-10 pt-32 text-primary-foreground sm:px-12 sm:pb-14">
-            <p className="mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-primary-foreground/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] backdrop-blur">
-              Agence immobilière
-            </p>
-            <h1 className="max-w-3xl font-display text-5xl font-medium leading-[1.02] tracking-tight sm:text-7xl">
-              Le lieu qui vous ressemble, <em className="text-accent">simplement.</em>
+
+      {/* ————— Hero: full-bleed, no card, editorial masthead ————— */}
+      <section className="relative">
+        <img
+          src={HERO}
+          srcSet={HERO_SRCSET}
+          sizes="100vw"
+          alt="Maison contemporaine au coucher du soleil"
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-hero-fade" />
+        <div className="relative flex min-h-[92vh] flex-col justify-end px-5 pb-12 pt-40 text-primary-foreground sm:px-8 sm:pb-16">
+          <div className="mx-auto w-full max-w-7xl">
+            <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.28em]">
+              <span className="h-px w-10 bg-accent" />
+              Abidjan — Treichville
+            </div>
+            <h1 className="mt-6 max-w-5xl font-display text-[clamp(3rem,9vw,7.5rem)] font-light leading-[0.95] tracking-[-0.02em]">
+              Le lieu qui vous
+              <br />
+              ressemble, <em className="font-normal italic text-accent">simplement.</em>
             </h1>
-            <p className="mt-5 max-w-xl text-base text-primary-foreground/80 sm:text-lg">
-              Une sélection exigeante de biens à vendre et à louer, et une équipe à vos côtés à
-              chaque étape.
-            </p>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                navigate({ to: "/annonces", search: q.trim() ? { q: q.trim(), type } : { type } });
-              }}
-              className="mt-8 grid w-full max-w-3xl gap-2 rounded-3xl bg-background p-2 text-foreground shadow-lift sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:rounded-full"
-            >
-              <div
-                className="flex rounded-full bg-secondary p-1"
-                role="radiogroup"
-                aria-label="Type de recherche"
+            <div className="mt-10 grid gap-8 border-t border-primary-foreground/20 pt-8 md:grid-cols-[1fr_auto] md:items-end">
+              <p className="max-w-md text-base leading-relaxed text-primary-foreground/80 sm:text-lg">
+                Une sélection exigeante de biens à vendre et à louer, et une équipe à vos côtés à
+                chaque étape.
+              </p>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  navigate({
+                    to: "/annonces",
+                    search: q.trim() ? { q: q.trim(), type } : { type },
+                  });
+                }}
+                className="flex w-full max-w-2xl flex-col gap-2 sm:flex-row"
               >
-                {(["tous", "vente", "location"] as const).map((t) => (
-                  <button
-                    key={t}
-                    type="button"
-                    role="radio"
-                    aria-checked={type === t}
-                    onClick={() => setType(t)}
-                    className="flex-1 rounded-full px-4 py-2 text-sm font-medium capitalize transition-colors aria-checked:bg-background aria-checked:shadow-sm"
-                  >
-                    {t === "tous" ? "Tout" : t === "vente" ? "Acheter" : "Louer"}
-                  </button>
-                ))}
-              </div>
-              <label className="flex items-center gap-2 px-4">
-                <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
-                <span className="sr-only">Ville ou type de bien</span>
-                <input
-                  value={q}
-                  onChange={(e) => setQ(e.target.value)}
-                  placeholder="Ville, quartier, type de bien…"
-                  className="h-11 w-full min-w-0 bg-transparent text-sm outline-hidden placeholder:text-muted-foreground"
-                />
-              </label>
-              <Button
-                type="submit"
-                size="lg"
-                className="h-12 rounded-full bg-accent px-7 text-accent-foreground hover:bg-accent/90"
-              >
-                Rechercher
-              </Button>
-            </form>
+                <div
+                  className="flex border border-primary-foreground/25"
+                  role="radiogroup"
+                  aria-label="Type de recherche"
+                >
+                  {(["tous", "vente", "location"] as const).map((t) => (
+                    <button
+                      key={t}
+                      type="button"
+                      role="radio"
+                      aria-checked={type === t}
+                      onClick={() => setType(t)}
+                      className="flex-1 px-4 py-3 text-xs font-semibold uppercase tracking-widest transition-colors aria-checked:bg-accent aria-checked:text-accent-foreground"
+                    >
+                      {t === "tous" ? "Tout" : t === "vente" ? "Acheter" : "Louer"}
+                    </button>
+                  ))}
+                </div>
+                <label className="flex flex-1 items-center gap-2 border border-primary-foreground/20 bg-background/95 px-4">
+                  <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
+                  <span className="sr-only">Ville ou type de bien</span>
+                  <input
+                    value={q}
+                    onChange={(e) => setQ(e.target.value)}
+                    placeholder="Ville, quartier, type de bien…"
+                    className="h-12 w-full min-w-0 bg-transparent text-sm outline-hidden placeholder:text-muted-foreground"
+                  />
+                </label>
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="h-12 bg-accent px-8 text-xs font-semibold uppercase tracking-widest text-accent-foreground hover:bg-accent/90"
+                >
+                  Rechercher
+                </Button>
+              </form>
+            </div>
           </div>
         </div>
       </section>
 
+      {/* ————— Stats: ruled editorial strip ————— */}
       {data.length > 0 && (
-        <section className="mx-auto max-w-7xl px-5 pt-12 sm:px-8">
-          <div className="flex flex-col items-center justify-center gap-2 rounded-3xl border border-border bg-card px-6 py-6 sm:flex-row sm:gap-0 sm:divide-x sm:divide-border">
+        <section className="mx-auto max-w-7xl px-5 sm:px-8">
+          <dl className="grid grid-cols-3 divide-x divide-border border-b border-border">
             {[
               [data.length, "biens disponibles"],
               [sales, "à vendre"],
               [rentals, "à louer"],
             ].map(([n, l]) => (
-              <div key={String(l)} className="px-8 text-center sm:flex-1">
-                <p className="font-display text-3xl font-semibold sm:text-4xl">{n}</p>
-                <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">{l}</p>
+              <div key={String(l)} className="px-4 py-8 text-center sm:px-8 sm:py-10">
+                <dd className="font-display text-4xl font-light tabular-nums sm:text-6xl">{n}</dd>
+                <dt className="mt-2 text-[11px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
+                  {l}
+                </dt>
               </div>
             ))}
-          </div>
+          </dl>
         </section>
       )}
 
-      <section className="mx-auto max-w-7xl px-5 pt-20 sm:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+      {/* ————— Latest listings ————— */}
+      <section className="mx-auto max-w-7xl px-5 pt-20 sm:px-8 sm:pt-28">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-6">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent">
-              Nos biens
+            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-accent">
+              01 — Sélection
             </p>
-            <h2 className="mt-2 font-display text-4xl font-medium tracking-tight sm:text-5xl">
+            <h2 className="mt-3 font-display text-4xl font-light tracking-tight sm:text-6xl">
               Dernières annonces
             </h2>
           </div>
           <Link
             to="/annonces"
-            className="group inline-flex items-center gap-2 text-sm font-semibold"
+            className="group inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest"
           >
-            Voir tout{" "}
+            Tout voir{" "}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
         {latest.length === 0 ? (
-          <p className="mt-10 rounded-3xl border border-dashed border-border p-12 text-center text-muted-foreground">
+          <p className="mt-12 border border-dashed border-border p-14 text-center text-muted-foreground">
             Aucune annonce pour le moment. Revenez bientôt !
           </p>
         ) : (
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
             {latest.map((l) => (
               <ListingCard key={l.id} listing={l} />
             ))}
@@ -171,53 +185,60 @@ function Index() {
         )}
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 pt-24 sm:px-8">
-        <div className="grid gap-6 md:grid-cols-3">
+      {/* ————— Reassurance: numbered rows, no icon cards ————— */}
+      <section className="mx-auto max-w-7xl px-5 pt-20 sm:px-8 sm:pt-28">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-accent">
+          02 — L'agence
+        </p>
+        <h2 className="mt-3 max-w-2xl font-display text-4xl font-light tracking-tight sm:text-6xl">
+          Exigence, transparence, proximité.
+        </h2>
+        <ul className="mt-12 border-t border-border">
           {[
             {
-              icon: ShieldCheck,
+              n: "01",
               t: "Biens vérifiés",
               d: "Chaque annonce est visitée et contrôlée par notre équipe avant publication.",
             },
             {
-              icon: Handshake,
+              n: "02",
               t: "Accompagnement sur-mesure",
               d: "Un conseiller dédié, de la première visite jusqu'à la signature.",
             },
             {
-              icon: KeyRound,
+              n: "03",
               t: "Vente & location",
               d: "Achat, vente ou location : nous trouvons la solution adaptée à votre projet.",
             },
-          ].map(({ icon: Icon, t, d }) => (
-            <div
-              key={t}
-              className="rounded-3xl bg-secondary p-8 transition-shadow duration-300 hover:shadow-soft"
+          ].map(({ n, t, d }) => (
+            <li
+              key={n}
+              className="grid gap-2 border-b border-border py-8 sm:grid-cols-[80px_minmax(0,1fr)_minmax(0,1.2fr)] sm:items-baseline sm:gap-8"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
-                <Icon className="h-5 w-5" />
-              </span>
-              <h3 className="mt-6 font-display text-2xl font-medium">{t}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{d}</p>
-            </div>
+              <span className="font-display text-sm tabular-nums text-accent">{n}</span>
+              <h3 className="font-display text-2xl font-medium sm:text-3xl">{t}</h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">{d}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 pt-24 sm:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-[2rem] bg-accent p-10 text-accent-foreground sm:flex-row sm:items-center sm:p-14">
+      {/* ————— CTA: full forest band ————— */}
+      <section className="mt-20 bg-primary text-primary-foreground sm:mt-28">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 py-16 sm:flex-row sm:items-center sm:px-8 sm:py-20">
           <div>
-            <h2 className="font-display text-3xl font-medium sm:text-4xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-accent">
+              Estimation gratuite
+            </p>
+            <h2 className="mt-4 max-w-2xl font-display text-4xl font-light leading-tight sm:text-5xl">
               Vous souhaitez vendre ou louer votre bien ?
             </h2>
-            <p className="mt-2 text-accent-foreground/85">
-              Estimation gratuite et sans engagement sous 48h.
-            </p>
+            <p className="mt-3 text-primary-foreground/70">Réponse sous 48h, sans engagement.</p>
           </div>
           <Button
             asChild
             size="lg"
-            className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90"
+            className="shrink-0 bg-accent px-8 text-xs font-semibold uppercase tracking-widest text-accent-foreground hover:bg-accent/90"
           >
             <Link to="/contact">Nous contacter</Link>
           </Button>
