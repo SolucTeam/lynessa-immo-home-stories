@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { Search, X } from "lucide-react";
@@ -123,12 +123,27 @@ function Annonces() {
       </div>
 
       {list.length === 0 ? (
-        <div className="mt-12 border border-dashed border-border p-14 text-center">
-          <p className="font-display text-2xl">Aucun bien ne correspond</p>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Essayez une autre ville ou élargissez vos critères.
-          </p>
-        </div>
+        data.length === 0 ? (
+          <div className="mt-12 border border-dashed border-border p-14 text-center">
+            <p className="font-display text-2xl">Nos premières annonces arrivent bientôt</p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              En attendant, contactez-nous directement : nous avons d'autres biens en portefeuille.
+            </p>
+            <Link
+              to="/contact"
+              className="mt-6 inline-block bg-accent px-6 py-3 text-xs font-semibold uppercase tracking-widest text-accent-foreground hover:bg-accent/90"
+            >
+              Contacter l'agence
+            </Link>
+          </div>
+        ) : (
+          <div className="mt-12 border border-dashed border-border p-14 text-center">
+            <p className="font-display text-2xl">Aucun bien ne correspond</p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Essayez une autre ville ou élargissez vos critères.
+            </p>
+          </div>
+        )
       ) : (
         <div className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {list.map((l, i) => (
