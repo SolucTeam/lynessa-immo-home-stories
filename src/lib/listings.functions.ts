@@ -131,6 +131,7 @@ export const createListing = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }) => {
     await requireAdmin();
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const images = await uploadPhotos(data.photos);
     const { data: row, error } = await supabaseAdmin
       .from("listings")

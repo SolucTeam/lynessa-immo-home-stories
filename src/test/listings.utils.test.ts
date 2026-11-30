@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 
 import { extractStoragePath, filterListings, formatPrice, safeEqual } from "@/lib/listings.utils";
-import type { Listing } from "@/integrations/supabase/types";
+import type { Tables } from "@/integrations/supabase/types";
 
-function fakeListing(overrides: Partial<Listing>): Listing {
+function fakeListing(overrides: Partial<Tables<"listings">>): Tables<"listings"> {
   return {
     id: "00000000-0000-0000-0000-000000000000",
     title: "Maison test",
@@ -19,7 +19,7 @@ function fakeListing(overrides: Partial<Listing>): Listing {
     images: [],
     created_at: "2026-01-01T00:00:00.000Z",
     ...overrides,
-  } as Listing;
+  } as Tables<"listings">;
 }
 
 // Intl "fr-FR" uses narrow no-break spaces (U+202F) as thousands separators.

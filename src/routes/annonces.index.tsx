@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { Search, X } from "lucide-react";
 import { filterListings, listingsQuery } from "@/lib/listings.queries";
 import { ListingCard } from "@/components/site/ListingCard";
+import { canonicalLink } from "@/lib/site";
 
 type SearchParams = { q?: string; type?: "tous" | "vente" | "location" };
 
@@ -27,6 +28,7 @@ export const Route = createFileRoute("/annonces/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: process.env["SITE_URL"] ? [canonicalLink("/annonces")] : [],
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(listingsQuery()),
   component: Annonces,

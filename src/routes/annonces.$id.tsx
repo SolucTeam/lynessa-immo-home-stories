@@ -3,6 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { ArrowLeft, BedDouble, DoorOpen, Mail, MapPin, Phone, Ruler } from "lucide-react";
 import { formatPrice, listingQuery } from "@/lib/listings.queries";
+import { jsonLd, listingSchema } from "@/lib/schema";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/annonces/$id")({
     if (!/^[0-9a-f-]{36}$/i.test(params.id)) throw notFound();
     const row = await context.queryClient.ensureQueryData(listingQuery(params.id));
     if (!row) throw notFound();
-    return { title: row.title, city: row.city, image: row.images[0] ?? null };
+    return { id: params.id, title: row.title, city: row.city, image: row.images[0] ?? null };
   },
   head: ({ loaderData }) => {
     if (!loaderData)
@@ -28,13 +29,19 @@ export const Route = createFileRoute("/annonces/$id")({
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },
     ];
+    const url = process.env["SITE_URL"]
+      ? `${process.env["SITE_URL"]}/annonces/${loaderData.id}`
+      : null;
+    if (url) {
+      meta.push({ property: "og:url", content: url });
+    }
     if (loaderData.image?.startsWith("https://")) {
       meta.push(
         { property: "og:image", content: loaderData.image },
         { name: "twitter:image", content: loaderData.image },
       );
     }
-    return { meta };
+    return { meta, links: url ? [{ rel: "canonical", href: url }] : [] };
   },
   component: Detail,
   notFoundComponent: () => (
@@ -66,6 +73,7 @@ function Detail() {
 
   return (
     <div className="mx-auto max-w-7xl px-5 pt-6 sm:px-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(listingSchema(data))} />
       <Link
         to="/annonces"
         className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"

@@ -3,6 +3,8 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { ArrowRight, Handshake, KeyRound, Search, ShieldCheck } from "lucide-react";
 import { listingsQuery } from "@/lib/listings.queries";
+import { canonicalLink } from "@/lib/site";
+import { realEstateAgentSchema } from "@/lib/schema";
 import { ListingCard } from "@/components/site/ListingCard";
 import { Button } from "@/components/ui/button";
 
@@ -23,12 +25,18 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: process.env["SITE_URL"] ? [canonicalLink("/")] : [],
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(listingsQuery()),
   component: Index,
 });
 
-const HERO = "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2000&q=80";
+const HERO_ID = "photo-1600585154340-be6161a56a0c";
+// srcset lets the browser pick a small file on mobile: the LCP element is this image.
+const HERO = `https://images.unsplash.com/${HERO_ID}?auto=format&fit=crop&w=2000&q=75`;
+const HERO_SRCSET = [640, 1024, 1600, 2000]
+  .map((w) => `https://images.unsplash.com/${HERO_ID}?auto=format&fit=crop&w=${w}&q=75 ${w}w`)
+  .join(", ");
 
 function Index() {
   const { data } = useSuspenseQuery(listingsQuery());
@@ -41,12 +49,19 @@ function Index() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(realEstateAgentSchema()) }}
+      />
       <section className="px-3 sm:px-5">
         <div className="relative mx-auto -mt-2 max-w-[1400px] overflow-hidden rounded-[2rem]">
           <img
             src={HERO}
+            srcSet={HERO_SRCSET}
+            sizes="100vw"
             alt="Maison contemporaine au coucher du soleil"
             fetchPriority="high"
+            decoding="async"
             className="absolute inset-0 h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-hero-fade" />

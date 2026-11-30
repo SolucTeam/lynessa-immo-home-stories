@@ -22,6 +22,7 @@ export function ListingCard({
             src={img}
             alt={listing.title}
             loading={priority ? "eager" : "lazy"}
+            decoding="async"
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
         ) : (
