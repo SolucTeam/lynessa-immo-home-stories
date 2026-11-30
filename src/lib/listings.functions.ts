@@ -1,6 +1,15 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { getAdminSession, isAdmin, publicClient, requireAdmin } from "./listings.server";
+import {
+  clearAttempts,
+  clientIp,
+  getAdminSession,
+  isAdmin,
+  publicClient,
+  recordFailedAttempt,
+  requireAdmin,
+  assertNotRateLimited,
+} from "./listings.server";
 import { extractStoragePath, safeEqual } from "./listings.utils";
 
 export const getListings = createServerFn({ method: "GET" }).handler(async () => {
@@ -36,10 +45,18 @@ export const adminLogin = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ password: z.string().min(1).max(200) }).parse(d))
   .handler(async ({ data }) => {
     const expected = process.env["ADMIN_PASSWORD"] ?? "";
-    if (!expected || !safeEqual(data.password, expected)) return { ok: false };
+    const ip = clientIp();
+    assertNotRateLimited(ip);
+    if (!expected || !safeEqual(data.password, expected)) {
+      recordFailedAttempt(ip);
+      // Constant-ish delay per failure: slows online guessing regardless of instance.
+      await new Promise((r) => setTimeout(r, 600));
+      return { ok: false as const };
+    }
+    clearAttempts(ip);
     const s = await getAdminSession();
     await s.update({ admin: true });
-    return { ok: true };
+    return { ok: true as const };
   });
 
 export const adminLogout = createServerFn({ method: "POST" }).handler(async () => {

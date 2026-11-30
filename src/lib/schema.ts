@@ -55,5 +55,7 @@ export function listingSchema(listing: Listing, requestOrigin?: string) {
 }
 
 export function jsonLd(data: object) {
-  return { __html: JSON.stringify(data) };
+  // Escape "<" so a listing field containing "</script>" cannot break out of
+  // the JSON-LD script tag (stored XSS via admin-entered content).
+  return { __html: JSON.stringify(data).replace(/</g, "\\u003c") };
 }

@@ -15,6 +15,10 @@ CREATE TABLE public.listings (
 );
 GRANT SELECT ON public.listings TO anon, authenticated;
 GRANT ALL ON public.listings TO service_role;
+-- Defense in depth: Supabase default privileges give anon ALL on public tables.
+-- Strip everything but SELECT so a future RLS misconfiguration cannot expose writes.
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER ON public.listings FROM anon;
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON public.listings FROM authenticated;
 ALTER TABLE public.listings ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "Public can read listings" ON public.listings FOR SELECT TO anon, authenticated USING (true);
 CREATE INDEX listings_created_at_idx ON public.listings (created_at DESC);
