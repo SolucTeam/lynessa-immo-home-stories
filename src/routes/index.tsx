@@ -177,7 +177,7 @@ function Index() {
             Aucune annonce pour le moment. Revenez bientôt !
           </p>
         ) : (
-          <div className="mt-12 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 border-t border-l border-border sm:grid-cols-2 lg:grid-cols-3">
             {latest.map((l) => (
               <ListingCard key={l.id} listing={l} />
             ))}

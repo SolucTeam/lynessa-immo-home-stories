@@ -145,7 +145,7 @@ function Annonces() {
           </div>
         )
       ) : (
-        <div className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 border-t border-l border-border sm:grid-cols-2 lg:grid-cols-3">
           {list.map((l, i) => (
             <ListingCard key={l.id} listing={l} priority={i < 3} />
           ))}

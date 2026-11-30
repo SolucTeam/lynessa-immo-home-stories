@@ -3,8 +3,12 @@ import type { Tables } from "@/integrations/supabase/types";
 type Listing = Tables<"listings">;
 
 export function formatPrice(price: number, transaction: string) {
-  const s = `${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(price)} FCFA`;
-  return transaction === "location" ? `${s} /mois` : s;
+  // Intl insère une espace fine insécable (U+202F) que Fraunces ne rend pas :
+  // on normalise vers l'espace insécable classique (U+00A0), présent dans la police.
+  const s = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 })
+    .format(price)
+    .replace(/[\u202F\u2009]/g, "\u00A0");
+  return transaction === "location" ? `${s} FCFA /mois` : `${s} FCFA`;
 }
 
 export function filterListings(list: Listing[], opts: { q?: string; type?: string }) {

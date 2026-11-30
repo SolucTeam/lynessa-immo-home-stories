@@ -22,17 +22,18 @@ function fakeListing(overrides: Partial<Tables<"listings">>): Tables<"listings">
   } as Tables<"listings">;
 }
 
-// Intl "fr-FR" uses narrow no-break spaces (U+202F) as thousands separators.
-const NBSP_NARROW = "\u202f";
-const thousands = (n: number) => new Intl.NumberFormat("fr-FR").format(n);
+// formatPrice normalizes Intl's narrow no-break spaces (U+202F, missing glyph in
+// Fraunces) to classic no-break spaces (U+00A0).
+const NBSP = "\u00a0";
+const thousands = (n: number) => new Intl.NumberFormat("fr-FR").format(n).replace(/[\u202f\u2009]/g, NBSP);
 
 describe("formatPrice", () => {
   it("formats a sale price in FCFA with French thousands separators", () => {
-    expect(formatPrice(45_000_000, "vente")).toBe(`45${NBSP_NARROW}000${NBSP_NARROW}000 FCFA`);
+    expect(formatPrice(45_000_000, "vente")).toBe(`45${NBSP}000${NBSP}000 FCFA`);
   });
 
   it("formats a monthly rental price", () => {
-    expect(formatPrice(250_000, "location")).toBe(`250${NBSP_NARROW}000 FCFA /mois`);
+    expect(formatPrice(250_000, "location")).toBe(`250${NBSP}000 FCFA /mois`);
   });
 
   it("handles zero", () => {

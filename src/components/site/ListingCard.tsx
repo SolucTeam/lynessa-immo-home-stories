@@ -13,7 +13,7 @@ export function ListingCard({
     <Link
       to="/annonces/$id"
       params={{ id: listing.id }}
-      className="group block bg-card transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      className="group block border-b border-r border-border bg-card transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-muted">
         {img ? (
@@ -42,7 +42,7 @@ export function ListingCard({
         <p className="font-display text-xl font-medium tabular-nums tracking-tight sm:text-2xl">
           {formatPrice(listing.price, listing.transaction)}
         </p>
-        <h3 className="mt-1 truncate font-medium">{listing.title}</h3>
+        <h3 className="mt-1 line-clamp-2 font-medium sm:truncate">{listing.title}</h3>
         <p className="mt-1 text-sm text-muted-foreground">
           {listing.city} · {listing.property_type}
         </p>
