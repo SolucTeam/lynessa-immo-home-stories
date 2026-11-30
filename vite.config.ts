@@ -6,6 +6,10 @@ import { nitro } from "nitro/vite";
 import viteReact from "@vitejs/plugin-react";
 
 export default defineConfig({
+  server: {
+    // Same port the owner already has bookmarked / shared.
+    port: 8080,
+  },
   plugins: [
     tsConfigPaths(),
     tanstackStart({
