@@ -51,7 +51,7 @@ function Index() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                navigate({ to: "/annonces", search: { q, type } });
+                navigate({ to: "/annonces", search: q.trim() ? { q: q.trim(), type } : { type } });
               }}
               className="mt-8 grid w-full max-w-3xl gap-2 rounded-3xl bg-background p-2 text-foreground shadow-lift sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:rounded-full"
             >

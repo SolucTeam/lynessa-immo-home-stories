@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Admin access is a single password (ADMIN_PASSWORD secret) checked in server functions with an encrypted cookie session (SESSION_SECRET); why: user wanted no user accounts, only an admin console.
+- Listing writes go through server functions using supabaseAdmin after requireAdmin(); the listings table only allows public SELECT; why: no Supabase auth users exist.
+- Photos live in the private `listing-photos` bucket and are stored as 10-year signed URLs in listings.images; why: the workspace blocks public buckets.
+- Design: ivory/forest-green/terracotta tokens, Fraunces (display) + Manrope (sans); why: chosen visual direction.
