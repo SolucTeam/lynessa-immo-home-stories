@@ -123,21 +123,22 @@ function Index() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl grid-cols-3 gap-4 px-5 pt-12 sm:px-8">
-        {[
-          [data.length, "biens disponibles"],
-          [sales, "à vendre"],
-          [rentals, "à louer"],
-        ].map(([n, l]) => (
-          <div
-            key={String(l)}
-            className="rounded-3xl border border-border bg-card p-5 text-center sm:p-7"
-          >
-            <p className="font-display text-3xl font-semibold sm:text-5xl">{n}</p>
-            <p className="mt-1 text-xs text-muted-foreground sm:text-sm">{l}</p>
+      {data.length > 0 && (
+        <section className="mx-auto max-w-7xl px-5 pt-12 sm:px-8">
+          <div className="flex flex-col items-center justify-center gap-2 rounded-3xl border border-border bg-card px-6 py-6 sm:flex-row sm:gap-0 sm:divide-x sm:divide-border">
+            {[
+              [data.length, "biens disponibles"],
+              [sales, "à vendre"],
+              [rentals, "à louer"],
+            ].map(([n, l]) => (
+              <div key={String(l)} className="px-8 text-center sm:flex-1">
+                <p className="font-display text-3xl font-semibold sm:text-4xl">{n}</p>
+                <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">{l}</p>
+              </div>
+            ))}
           </div>
-        ))}
-      </section>
+        </section>
+      )}
 
       <section className="mx-auto max-w-7xl px-5 pt-20 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -189,7 +190,10 @@ function Index() {
               d: "Achat, vente ou location : nous trouvons la solution adaptée à votre projet.",
             },
           ].map(({ icon: Icon, t, d }) => (
-            <div key={t} className="rounded-3xl bg-secondary p-8">
+            <div
+              key={t}
+              className="rounded-3xl bg-secondary p-8 transition-shadow duration-300 hover:shadow-soft"
+            >
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
                 <Icon className="h-5 w-5" />
               </span>

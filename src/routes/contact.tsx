@@ -21,8 +21,23 @@ export const Route = createFileRoute("/contact")({
   component: Contact,
 });
 
-const items = [
-  { icon: Phone, t: "Téléphone", v: "07 13 80 85 04 · 05 07 14 76 80", href: "tel:+2250713808504" },
+type ContactItem = {
+  icon: typeof Phone;
+  t: string;
+  v?: string;
+  href?: string;
+  links?: Array<{ v: string; href: string }>;
+};
+
+const items: ContactItem[] = [
+  {
+    icon: Phone,
+    t: "Téléphones",
+    links: [
+      { v: "07 13 80 85 04", href: "tel:+2250713808504" },
+      { v: "05 07 14 76 80", href: "tel:+2250507147680" },
+    ],
+  },
   { icon: Mail, t: "E-mail", v: "sylla.sara@yahoo.fr", href: "mailto:sylla.sara@yahoo.fr" },
   { icon: MapPin, t: "Agence", v: "Avenue 21, Rue 24 — Treichville, Abidjan" },
   { icon: Clock, t: "Horaires", v: "Du lundi au samedi, 9h – 19h" },
@@ -40,7 +55,7 @@ function Contact() {
         accompagne à chaque étape.
       </p>
       <div className="mt-12 grid gap-4 sm:grid-cols-2">
-        {items.map(({ icon: Icon, t, v, href }) => {
+        {items.map(({ icon: Icon, t, v, href, links }) => {
           const body = (
             <>
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
@@ -48,7 +63,20 @@ function Contact() {
               </span>
               <span className="min-w-0">
                 <span className="block text-sm text-muted-foreground">{t}</span>
-                <span className="block break-words font-medium">{v}</span>
+                {links ? (
+                  links.map((l, i) => (
+                    <a
+                      key={l.href}
+                      href={l.href}
+                      className="block font-medium underline-offset-4 hover:underline"
+                    >
+                      {i > 0 && <span className="sr-only">Second numéro : </span>}
+                      {l.v}
+                    </a>
+                  ))
+                ) : (
+                  <span className="block break-words font-medium">{v}</span>
+                )}
               </span>
             </>
           );

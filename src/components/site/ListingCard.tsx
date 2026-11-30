@@ -42,7 +42,7 @@ export function ListingCard({
         </div>
       </div>
       <div className="p-5">
-        <p className="truncate font-display text-xl font-semibold tracking-tight sm:text-2xl">
+        <p className="font-display text-xl font-semibold tracking-tight sm:text-2xl">
           {formatPrice(listing.price, listing.transaction)}
         </p>
         <h3 className="mt-1 truncate font-medium">{listing.title}</h3>
