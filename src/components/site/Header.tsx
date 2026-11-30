@@ -40,6 +40,12 @@ export function Header() {
               {n.label}
             </Link>
           ))}
+          <Link
+            to="/contact"
+            className="ml-2 hidden rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent/90 sm:inline-flex"
+          >
+            Estimer mon bien
+          </Link>
         </nav>
       </div>
     </header>
