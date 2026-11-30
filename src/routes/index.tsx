@@ -223,25 +223,30 @@ function Index() {
         </ul>
       </section>
 
-      {/* ————— CTA: full forest band ————— */}
-      <section className="mt-20 bg-primary text-primary-foreground sm:mt-28">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 py-16 sm:flex-row sm:items-center sm:px-8 sm:py-20">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-accent">
-              Estimation gratuite
-            </p>
-            <h2 className="mt-4 max-w-2xl font-display text-4xl font-light leading-tight sm:text-5xl">
-              Vous souhaitez vendre ou louer votre bien ?
+      {/* ————— Estimation: numbered ivory block, contrasts with the forest footer ————— */}
+      <section className="mx-auto max-w-7xl px-5 pt-20 sm:px-8 sm:pt-28">
+        <div className="border-t border-border">
+          <p className="pt-8 text-[11px] font-semibold uppercase tracking-[0.28em] text-accent">
+            03 — Estimation
+          </p>
+          <div className="grid gap-8 py-10 sm:py-14 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-end">
+            <h2 className="max-w-2xl font-display text-4xl font-light leading-tight tracking-tight sm:text-6xl">
+              Vous souhaitez vendre ou louer votre bien&nbsp;?
             </h2>
-            <p className="mt-3 text-primary-foreground/70">Réponse sous 48h, sans engagement.</p>
+            <div className="flex flex-col items-start gap-4 sm:items-end lg:items-end">
+              <p className="max-w-sm text-sm leading-relaxed text-muted-foreground lg:text-right">
+                Estimation gratuite et sans engagement, réponse sous 48h par un conseiller de
+                l'agence.
+              </p>
+              <Button
+                asChild
+                size="lg"
+                className="bg-accent px-8 text-xs font-semibold uppercase tracking-widest text-accent-foreground hover:bg-accent/90"
+              >
+                <Link to="/contact">Demander une estimation</Link>
+              </Button>
+            </div>
           </div>
-          <Button
-            asChild
-            size="lg"
-            className="shrink-0 bg-accent px-8 text-xs font-semibold uppercase tracking-widest text-accent-foreground hover:bg-accent/90"
-          >
-            <Link to="/contact">Nous contacter</Link>
-          </Button>
         </div>
       </section>
     </>
